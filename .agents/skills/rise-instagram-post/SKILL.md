@@ -1,6 +1,7 @@
 ---
 name: rise-instagram-post
-description: Use when creating, adapting, reviewing, or exporting a Rise.sk Instagram feed post, 1080x1350 carousel, cover, caption, alt text, hashtag set, profile tile, or 3x3 grid preview.
+description: Use when the variant is for Rise.sk Instagram - 1080x1350 slide carousel, profile grid tile check, short contextual caption, odkaz v profile. Not for LinkedIn or Facebook.
+disable-model-invocation: true
 ---
 
 # Rise Instagram post

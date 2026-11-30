@@ -1,6 +1,7 @@
 ---
 name: rise-editorial-review
 description: Use when independently critiquing a Rise.sk content pack for facts, voice, specificity, continuity, platform adaptation, visuals, or approval readiness.
+disable-model-invocation: true
 ---
 
 # Rise editorial review

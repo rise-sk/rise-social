@@ -1,6 +1,7 @@
 ---
 name: rise-generative-visual
 description: Use when a Rise.sk editorial visual needs an approved abstract generative background or material treatment after owned assets were considered.
+disable-model-invocation: true
 ---
 
 # Rise generative visual

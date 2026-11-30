@@ -1,6 +1,7 @@
 ---
 name: rise-linkedin-post
-description: Use when creating, adapting, reviewing, or exporting a Rise.sk LinkedIn company-page post, professional caption, PDF document carousel, title, link, mention, or hashtag set.
+description: Use when the variant is for the Rise.sk LinkedIn company page - professional caption, PDF document carousel, document title. Not for Instagram or Facebook.
+disable-model-invocation: true
 ---
 
 # Rise LinkedIn post

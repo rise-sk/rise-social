@@ -1,6 +1,7 @@
 ---
 name: rise-visual-director
 description: Use when translating an approved Rise.sk editorial brief and selected assets into a carousel, video, cover, or visual art direction.
+disable-model-invocation: true
 ---
 
 # Rise visual director

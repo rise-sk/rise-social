@@ -1,6 +1,7 @@
 ---
 name: rise-visual-qa
 description: Use when checking Rise.sk carousel pages, cover crops, rendered images, video first frames, alt text, contrast, or AI visual artefacts before human approval.
+disable-model-invocation: true
 ---
 
 # Rise visual QA

@@ -1,6 +1,7 @@
 ---
 name: rise-youtrack-sync
 description: Use when creating or synchronizing Rise Social Studio content runs, task status, approvals, run IDs, retries, offline state, or partial failures with the JetBrains YouTrack RISE project.
+disable-model-invocation: true
 ---
 
 # Rise YouTrack sync

@@ -1,6 +1,7 @@
 ---
 name: rise-publish-approved
 description: Use when exporting, archiving, staging, scheduling, reconciling, or cleaning approved Rise.sk social posts through local files, Buffer, or Cloudinary.
+disable-model-invocation: true
 ---
 
 # Publish approved Rise content
