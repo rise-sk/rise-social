@@ -1,6 +1,7 @@
 ---
 name: rise-social-continuity
 description: Use when checking a proposed Rise.sk topic, title, opening, content pillar, campaign sequence, repetition, or prior-post history.
+disable-model-invocation: true
 ---
 
 # Rise social continuity

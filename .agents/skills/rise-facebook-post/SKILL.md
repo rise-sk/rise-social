@@ -1,6 +1,7 @@
 ---
 name: rise-facebook-post
-description: Use when creating, adapting, reviewing, or exporting a Rise.sk Facebook Page post, conversational caption, ordered image set, direct link, mention, or hashtag set.
+description: Use when the variant is for the Rise.sk Facebook Page - plain conversational update for a broad audience, ordered images, direct HTTPS link. Not for LinkedIn or Instagram.
+disable-model-invocation: true
 ---
 
 # Rise Facebook post

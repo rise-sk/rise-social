@@ -1,6 +1,7 @@
 ---
 name: rise-content-measurement
 description: Use when reviewing completed Rise.sk social post performance, formats, clicks, qualified conversations, or the next 90-day content experiment.
+disable-model-invocation: true
 ---
 
 # Rise content measurement

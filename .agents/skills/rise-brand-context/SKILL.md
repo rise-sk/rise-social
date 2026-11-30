@@ -1,6 +1,7 @@
 ---
 name: rise-brand-context
 description: Use when creating or reviewing Rise.sk social copy, visuals, themes, brand language, tone of voice, or platform identity.
+disable-model-invocation: true
 ---
 
 # Rise brand context

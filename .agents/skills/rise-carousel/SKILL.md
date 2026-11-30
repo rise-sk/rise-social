@@ -1,6 +1,7 @@
 ---
 name: rise-carousel
 description: Use when planning, rendering, or reviewing Rise.sk Instagram carousels, LinkedIn PDF documents, Facebook image sequences, covers, slides, alt text, or grid tiles.
+disable-model-invocation: true
 ---
 
 # Rise carousel

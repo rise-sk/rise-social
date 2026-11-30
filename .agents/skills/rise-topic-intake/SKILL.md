@@ -1,6 +1,6 @@
 ---
 name: rise-topic-intake
-description: Use when a user gives Rise.sk a topic, project, audience, goal, source, or requested campaign scope before research or drafting.
+description: Use when Rise.sk social work starts with a topic, goal, source or campaign, or a request for a post, carousel or visual. Before each later step, read that step's .agents/skills/rise-*/SKILL.md file.
 ---
 
 # Rise topic intake

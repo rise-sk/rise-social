@@ -1,6 +1,7 @@
 ---
 name: rise-social-research
 description: Use when researching a Rise.sk social topic, product claim, current software insight, public update, source allowlist, or claim evidence.
+disable-model-invocation: true
 ---
 
 # Rise social research

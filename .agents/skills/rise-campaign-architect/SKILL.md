@@ -1,6 +1,7 @@
 ---
 name: rise-campaign-architect
 description: Use when deciding whether a Rise.sk topic should become one master post or a small multi-post campaign.
+disable-model-invocation: true
 ---
 
 # Rise campaign architect

@@ -1,6 +1,7 @@
 ---
 name: rise-asset-librarian
 description: Use when selecting Rise.sk project screenshots, diagrams, team photographs, external media, or visual evidence for social content.
+disable-model-invocation: true
 ---
 
 # Rise asset librarian
