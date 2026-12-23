@@ -10,7 +10,7 @@ import {
 } from 'node:fs/promises';
 import { basename, join } from 'node:path';
 
-import archiver from 'archiver';
+import { ZipArchive } from 'archiver';
 
 import { computeApprovalDigest } from '@/domain/approval';
 import { assertRunReadyForApproval } from '@/domain/approvalReadiness';
@@ -47,7 +47,7 @@ async function archiveFiles(
 ): Promise<number> {
   return new Promise<number>((resolve, reject) => {
     const output = createWriteStream(zipPath);
-    const archive = archiver('zip', { zlib: { level: 9 } });
+    const archive = new ZipArchive({ zlib: { level: 9 } });
     output.on('close', () => resolve(archive.pointer()));
     output.on('error', reject);
     archive.on('error', reject);

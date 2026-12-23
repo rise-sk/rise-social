@@ -30,5 +30,5 @@ pre-push gate a chránené Pages prostredie zostávajú povinnou kontrolnou vrst
 
 ## Kontrola závislostí
 
-Next a `eslint-config-next` sú pinované na auditovanú verziu `15.5.28`.
+Next a `eslint-config-next` sú pinované na auditovanú verziu `15.5.31`.
 `npm run audit:ci` zostáva blokujúcou kontrolou: produkčné závislosti na úrovni high, všetky závislosti na úrovni critical.
