@@ -1,6 +1,6 @@
 import { request } from 'node:https';
 
-import * as cheerio from 'cheerio';
+import { parse, type DefaultTreeAdapterTypes } from 'parse5';
 
 import {
   resolvePublicHost,
@@ -93,6 +93,64 @@ async function pinnedHttpsTransport(
   });
 }
 
+type HtmlNode = DefaultTreeAdapterTypes.ChildNode;
+type HtmlParent = DefaultTreeAdapterTypes.ParentNode;
+
+const IGNORED_TAGS = new Set([
+  'script', 'style', 'nav', 'footer', 'header', 'form', 'noscript', 'svg',
+]);
+const BLOCK_TAGS = new Set([
+  'h1', 'h2', 'h3', 'h4', 'p', 'li', 'blockquote', 'figcaption',
+]);
+
+/** Document order without recursion: a deeply nested page cannot overflow the stack. */
+function* walkHtml(root: HtmlParent, stopAt?: ReadonlySet<string>): Generator<HtmlNode> {
+  const stack: HtmlNode[] = [...root.childNodes].reverse();
+  for (let node = stack.pop(); node; node = stack.pop()) {
+    if (IGNORED_TAGS.has(node.nodeName)) continue;
+    yield node;
+    if (stopAt?.has(node.nodeName) || !('childNodes' in node)) continue;
+    for (let index = node.childNodes.length - 1; index >= 0; index -= 1) {
+      stack.push(node.childNodes[index]);
+    }
+  }
+}
+
+function findElement(root: HtmlParent, tag: string): HtmlParent | undefined {
+  for (const node of walkHtml(root)) {
+    if (node.nodeName === tag && 'childNodes' in node) return node;
+  }
+  return undefined;
+}
+
+function textOf(root: HtmlParent): string {
+  const parts: string[] = [];
+  for (const node of walkHtml(root)) {
+    if (node.nodeName === '#text' && 'value' in node) parts.push(node.value);
+  }
+  return parts.join('').replace(/\s+/g, ' ').trim();
+}
+
+function readHtml(html: string): { title: string; text: string } {
+  const document = parse(html);
+  const title = findElement(document, 'title');
+  const root =
+    findElement(document, 'main') ??
+    findElement(document, 'article') ??
+    findElement(document, 'body') ??
+    document;
+  const blocks: string[] = [];
+  for (const node of walkHtml(root, BLOCK_TAGS)) {
+    if (!BLOCK_TAGS.has(node.nodeName) || !('childNodes' in node)) continue;
+    const text = textOf(node);
+    if (text) blocks.push(text);
+  }
+  return {
+    title: title ? textOf(title) : '',
+    text: blocks.length > 0 ? blocks.join(' ') : textOf(root),
+  };
+}
+
 export async function fetchPublicSource(
   url: string,
   approvedHosts: readonly string[],
@@ -130,23 +188,9 @@ export async function fetchPublicSource(
   if (html.length > MAX_SOURCE_CHARACTERS) {
     throw new Error(`Source exceeds ${MAX_SOURCE_CHARACTERS} characters: ${url}`);
   }
-  const $ = cheerio.load(html);
-  $('script, style, nav, footer, header, form, noscript, svg').remove();
-  const title = $('title').first().text().replace(/\s+/g, ' ').trim() || new URL(url).hostname;
-  const contentRoot = $('main').first().length
-    ? $('main').first()
-    : $('article').first().length
-      ? $('article').first()
-      : $('body');
-  const semanticBlocks = contentRoot
-    .find('h1, h2, h3, h4, p, li, blockquote, figcaption')
-    .map((_, element) => $(element).text().trim())
-    .get()
-    .filter(Boolean);
-  const text = (semanticBlocks.length > 0 ? semanticBlocks.join(' ') : contentRoot.text())
-    .replace(/\s+/g, ' ')
-    .trim()
-    .slice(0, MAX_AGENT_TEXT_CHARACTERS);
+  const readable = readHtml(html);
+  const title = readable.title || new URL(url).hostname;
+  const text = readable.text.slice(0, MAX_AGENT_TEXT_CHARACTERS);
   if (!text) throw new Error(`Source has no readable content: ${url}`);
 
   return {
